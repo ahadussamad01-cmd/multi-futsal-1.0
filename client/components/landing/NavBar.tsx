@@ -14,6 +14,11 @@ export const NavBar: React.FC = () => {
     { label: "FAQ", href: "#faq" },
   ];
 
+  const ctaLinks = [
+    { label: "Add Resource", to: "/resources/new" },
+    { label: "Book Now", to: "/booking" },
+  ];
+
   return (
     <nav className="sticky top-0 z-50 bg-background/95 backdrop-blur-md border-b border-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -41,8 +46,17 @@ export const NavBar: React.FC = () => {
             ))}
           </div>
 
-          {/* CTA Button */}
+          {/* CTA Buttons */}
           <div className="flex items-center gap-3">
+            <Link to="/resources/new" className="hidden md:inline-block">
+              <Button
+                size="sm"
+                variant="outline"
+                className="text-foreground hover:bg-muted"
+              >
+                Add Resource
+              </Button>
+            </Link>
             <Link to="/booking" className="hidden sm:inline-block">
               <Button size="sm" className="bg-primary hover:bg-primary/90">
                 Start Booking
@@ -77,15 +91,23 @@ export const NavBar: React.FC = () => {
                   {link.label}
                 </a>
               ))}
-              <Link
-                to="/booking"
-                onClick={() => setIsOpen(false)}
-                className="block w-full mt-4"
-              >
-                <Button className="w-full bg-primary hover:bg-primary/90">
-                  Start Booking
-                </Button>
-              </Link>
+              <div className="flex flex-col gap-2 mt-4">
+                {ctaLinks.map((link) => (
+                  <Link
+                    key={link.label}
+                    to={link.to}
+                    onClick={() => setIsOpen(false)}
+                    className="w-full"
+                  >
+                    <Button
+                      className="w-full"
+                      variant={link.label === "Add Resource" ? "outline" : "default"}
+                    >
+                      {link.label}
+                    </Button>
+                  </Link>
+                ))}
+              </div>
             </div>
           </div>
         )}
