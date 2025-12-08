@@ -91,15 +91,23 @@ export const NavBar: React.FC = () => {
                   {link.label}
                 </a>
               ))}
-              <Link
-                to="/booking"
-                onClick={() => setIsOpen(false)}
-                className="block w-full mt-4"
-              >
-                <Button className="w-full bg-primary hover:bg-primary/90">
-                  Start Booking
-                </Button>
-              </Link>
+              <div className="flex flex-col gap-2 mt-4">
+                {ctaLinks.map((link) => (
+                  <Link
+                    key={link.label}
+                    to={link.to}
+                    onClick={() => setIsOpen(false)}
+                    className="w-full"
+                  >
+                    <Button
+                      className="w-full"
+                      variant={link.label === "Add Resource" ? "outline" : "default"}
+                    >
+                      {link.label}
+                    </Button>
+                  </Link>
+                ))}
+              </div>
             </div>
           </div>
         )}
