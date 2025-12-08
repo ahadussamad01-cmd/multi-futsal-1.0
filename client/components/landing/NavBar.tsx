@@ -14,6 +14,11 @@ export const NavBar: React.FC = () => {
     { label: "FAQ", href: "#faq" },
   ];
 
+  const ctaLinks = [
+    { label: "Add Resource", to: "/resources/new" },
+    { label: "Book Now", to: "/booking" },
+  ];
+
   return (
     <nav className="sticky top-0 z-50 bg-background/95 backdrop-blur-md border-b border-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
