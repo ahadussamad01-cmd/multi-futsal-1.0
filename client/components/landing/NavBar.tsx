@@ -46,8 +46,17 @@ export const NavBar: React.FC = () => {
             ))}
           </div>
 
-          {/* CTA Button */}
+          {/* CTA Buttons */}
           <div className="flex items-center gap-3">
+            <Link to="/resources/new" className="hidden md:inline-block">
+              <Button
+                size="sm"
+                variant="outline"
+                className="text-foreground hover:bg-muted"
+              >
+                Add Resource
+              </Button>
+            </Link>
             <Link to="/booking" className="hidden sm:inline-block">
               <Button size="sm" className="bg-primary hover:bg-primary/90">
                 Start Booking
